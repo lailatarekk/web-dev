@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movies Watch List</title>
+
+    <!-- 1. Load React Core Library -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    
+    <!-- 2. Load ReactDOM Library -->
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    
+    <!-- 3. Load Babel (Compiles JSX in browser) -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body style="font-family: Arial, sans-serif; padding: 20px;">
+
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+        
+
+        function App() {
+          const [movies, setMovies] = useState([]);
+          const [title, setTitle] = useState("");
+          const [review, setReview] = useState("");
+          const [rating, setRating] = useState(1);
+
+          function handleAddMovie(e) {
+            
+            if (!title.trim()) return;
+            e.preventDefault();
+
+            const newMovie = {
+              id: Date.now(),
+              title: title,
+              review: review,
+              rating: Number(rating),
+            };
+
+            setMovies([...movies, newMovie]);
+            setTitle("");
+            setReview("");
+            setRating(1);
+          }
+
+          function handleRemoveMovie(id) {
+            setMovies(movies.filter((movie) => movie.id !== id));
+          }
+
+          return (
+            <div>
+              <h1>movies watch list</h1>
+
+              {/* form for movies, reviews, ratings */}
+              <form onSubmit={handleAddMovie} style={{ marginBottom: "20px" }}>
+                <div style={{ marginBottom: "10px" }}>
+                  <input
+                    type="text"
+                    placeholder="Movie title"
+                    value={title}
+                    onChange={(e) => setTitle(e.target.value)}
+                    style={{ padding: "8px", width: "250px" }}
+                  />
+                </div>
+
+                <div style={{ marginBottom: "10px" }}>
+                  <input
+                    type="text"
+                    placeholder="type your review"
+                    value={review}
+                    onChange={(e) => setReview(e.target.value)}
+                    style={{ padding: "8px", width: "250px" }}
+                  />
+                </div>
+
+                <div style={{ marginBottom: "10px" }}>
+                  <label style={{ marginRight: "10px" }}>Rating:</label>
+                  <select
+                    value={rating}
+                    onChange={(e) => setRating(e.t arget.value)}
+                    style={{ padding: "8px", marginRight: "10px" }}
+                  >
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                  </select>
+
+                  <button type="submit" style={{ padding: "8px 15px", cursor: "pointer" }}>
+                    Add Movie
+                  </button>
+                </div>
+              </form>
+
+              <hr />
+
+              <h2>Watch List ({movies.length})</h2>
+
+              <ul style={{ listStyleType: "none", padding: 0 }}>
+                {movies.map((movie) => (
+                  <li
+                    key={movie.id}
+                    style={{
+                      border: "1px solid #ddd",
+                      padding: "10px",
+                      marginBottom: "10px",
+                      borderRadius: "5px",
+                      background: "#f9f9f9",
+                    }}
+                  >
+                    <h3>{movie.title}</h3>
+                    <p>
+                      <strong>Review:</strong> {movie.review || "No review provided"}
+                    </p>
+                    <p>
+                      <strong>Rating:</strong> {"⭐".repeat(movie.rating)} ({movie.rating}/5)
+                    </p>
+                    <button
+                      onClick={() => handleRemoveMovie(movie.id)}
+                      style={{
+                        backgroundColor: "black",
+                        color: "white",
+                        border: "none",
+                        padding: "5px 10px",
+                        borderRadius: "3px",
+                        cursor: "pointer",
+                      }}
+                    >
+                      Remove
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        }
+
+        const rootElement = document.getElementById("root");
+        const root = ReactDOM.createRoot(rootElement);
+        root.render(<App />);
+    </script>
+
+</body>
+</html> 
